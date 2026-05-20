@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Login</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+    background:#eef4ff;
+}
+
+/* MAIN CONTAINER */
+
+.main-container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* HEADER */
+
+.header{
+    width:100%;
+    background:white;
+    padding:20px 0;
+    border-bottom:2px solid #0d47a1;
+}
+
+.header-content{
+    width:90%;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+}
+
+.company-details{
+    text-align:left;
+}
+
+.company-name{
+    font-size:32px;
+    font-weight:bold;
+    color:#0d47a1;
+}
+
+.company-address{
+    font-size:18px;
+    color:#333;
+    margin-top:5px;
+}
+
+/* LOGIN BOX */
+
+.login-box{
+    width:350px;
+    background:white;
+    margin-top:80px;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.login-title{
+    text-align:center;
+    color:#0d47a1;
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.input-group input{
+    width:100%;
+    padding:10px;
+    border:1px solid #999;
+    border-radius:5px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+/* BUTTON */
+
+.login-btn{
+    width:100%;
+    padding:12px;
+    background:#0d47a1;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.login-btn:hover{
+    background:#08306b;
+}
+
+/* ERROR */
+
+.error{
+    color:red;
+    text-align:center;
+    margin-top:15px;
+    display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="header-content">
+
+            <!-- LOGO -->
+            <img src="logo.png" class="logo">
+
+            <!-- COMPANY DETAILS -->
+            <div class="company-details">
+
+                <div class="company-name">
+                    NR Softech Pvt Ltd.
+                </div>
+
+                <div class="company-address">
+                    Hyderabad, Telangana - 500062
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- LOGIN BOX -->
+
+    <div class="login-box">
+
+        <div class="login-title">
+            Admin Login
+        </div>
+
+        <!-- ADMIN ID -->
+
+        <div class="input-group">
+
+            <label>Admin ID</label>
+
+            <input
+            type="text"
+            id="admin_id"
+            placeholder="Enter Admin ID">
+
+        </div>
+
+        <!-- PASSWORD -->
+
+        <div class="input-group">
+
+            <label>Password</label>
+
+            <input
+            type="password"
+            id="password"
+            placeholder="Enter Password">
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button
+        class="login-btn"
+        onclick="login()">
+
+            Login
+
+        </button>
+
+        <!-- ERROR -->
+
+        <div id="error" class="error">
+            Invalid Admin ID or Password
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function login(){
+
+    let adminId =
+    document.getElementById("admin_id").value;
+
+    let password =
+    document.getElementById("password").value;
+
+    // CHANGE THESE VALUES
+    let correctId = "admin";
+    let correctPassword = "admin123";
+
+    if(
+        adminId === correctId &&
+        password === correctPassword
+    ){
+
+        // OPEN PAYSLIP PAGE
+        window.location.href = "index.html";
+
+    }else{
+
+        document.getElementById("error").style.display =
+        "block";
+    }
+}
+
+</script>
+
+</body>
+</html>

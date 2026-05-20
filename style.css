@@ -1,0 +1,352 @@
+body{
+    background:#edf3fb;
+    font-family:Arial, sans-serif;
+    margin:0;
+    padding:0;
+    font-size:13px;
+}
+
+.container{
+    max-width:1050px;
+    margin:auto;
+    padding:10px;
+}
+
+.payslip-box{
+    background:#fff;
+    border:1px solid #0d6efd;
+    padding:12px;
+}
+
+
+/* ================= HEADER ================= */
+
+.header-top{
+    display:grid;
+    grid-template-columns:140px 1fr 140px;
+    align-items:center;
+    border-bottom:2px solid #0d6efd;
+    padding-bottom:8px;
+    margin-bottom:10px;
+}
+.logo-section{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.company-logo{
+    width:100px;
+    height:100px;
+    object-fit:contain;
+}
+
+.company-section{
+    text-align:center;
+}
+.main-company{
+    color:#0b4fb3;
+    font-size:30px;
+    font-weight:700;
+    margin:0;
+}
+
+.company-address{
+    font-size:13px;
+    color:#444;
+    margin-top:3px;
+}
+
+.payslip-heading{
+    background:#0d6efd;
+    color:white;
+    display:inline-block;
+    padding:4px 20px;
+    margin-top:6px;
+    font-size:18px;
+    font-weight:bold;
+    border-radius:4px;
+}
+
+.month-text{
+    color:#0b4fb3;
+    font-size:13px;
+    font-weight:bold;
+    margin-top:5px;
+}
+
+
+/* ================= SECTION TITLES ================= */
+
+.details-title,
+.section-title{
+    background:#d9e9ff;
+    color:#0d6efd;
+    font-size:15px;
+    font-weight:bold;
+    padding:5px 10px;
+    border-left:4px solid #0d6efd;
+    margin-top:10px;
+    margin-bottom:8px;
+}
+
+
+/* ================= EMPLOYEE DETAILS ================= */
+
+.employee-box{
+    border:1px solid #8eb9ff;
+    padding:8px;
+    margin-bottom:10px;
+}
+
+.employee-table{
+    margin-bottom:0;
+}
+
+.employee-table td{
+    border:none !important;
+    padding:2px 6px;
+    font-size:12px;
+    vertical-align:middle;
+}
+
+.employee-table td:first-child{
+    width:38%;
+    font-weight:600;
+    color:#333;
+}
+
+.table-input{
+    width:100%;
+    border:none;
+    border-bottom:1px solid #b5cfff;
+    outline:none;
+    background:transparent;
+    font-size:12px;
+    padding:2px;
+    height:24px;
+}
+
+
+/* ================= TABLES ================= */
+
+.table{
+    margin-bottom:10px;
+}
+
+.table th{
+    background:#d9e9ff;
+    color:#0d6efd;
+    text-align:center;
+    font-size:12px;
+    padding:5px;
+}
+
+.table td{
+    padding:4px !important;
+    font-size:12px;
+    vertical-align:middle;
+}
+
+.table input{
+    width:100%;
+    height:28px;
+    font-size:12px;
+    padding:2px 6px;
+}
+
+.table-primary{
+    background:#e8f1ff !important;
+    font-weight:bold;
+}
+
+
+/* MAKE CURRENT & YEAR SAME SIZE */
+
+.table td:nth-child(2),
+.table td:nth-child(3),
+.table th:nth-child(2),
+.table th:nth-child(3){
+    width:32%;
+    text-align:center;
+}
+
+
+/* ================= NET PAY ================= */
+
+.netpay-box{
+    background:#d9e9ff;
+    padding:10px;
+    border-radius:4px;
+    margin-top:10px;
+    text-align:center;
+    border:1px solid #0d6efd;
+}
+
+.netpay-box h4{
+    color:#0d6efd;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.formula-text{
+    text-align:center;
+    font-size:13px;
+    margin-bottom:6px;
+    font-weight:600;
+    color:#333;
+}
+
+.formula-values{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    width:100%;
+    font-size:18px;
+    font-weight:bold;
+    color:#0d6efd;
+    margin-bottom:10px;
+}
+
+#net_pay{
+    width:220px;
+    margin:auto;
+    font-size:18px;
+    font-weight:bold;
+    color:#0d6efd;
+    text-align:center;
+    height:38px;
+    border:2px solid #0d6efd;
+    background:#fff;
+}
+/* ================= BUTTON ================= */
+
+.btn-primary{
+    padding:6px 22px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@page{
+    size:A4 portrait;
+    margin:8mm;
+}
+
+@media print {
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    .payslip-box, .payslip-box * {
+        visibility: visible;
+    }
+
+    .payslip-box {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        transform: scale(0.75);
+        transform-origin: top left;
+    }
+
+    button {
+        display: none !important;
+    }
+}
+    body{
+        background:white !important;
+        margin:0;
+        padding:0;
+        zoom:90%;
+    }
+
+    .main-box{
+        display:none !important;
+    }
+
+    .no-print{
+        display:none !important;
+    }
+
+    .container{
+        width:100% !important;
+        max-width:100% !important;
+        padding:0 !important;
+        margin:0 !important;
+    }
+
+    #detailsBox{
+
+        display:block !important;
+
+        width:100% !important;
+
+        margin:0 auto !important;
+
+        padding:15px !important;
+
+        border:none !important;
+
+        box-shadow:none !important;
+
+        background:white !important;
+
+        page-break-inside:avoid;
+    }
+
+    table{
+        width:100% !important;
+        border-collapse:collapse !important;
+        font-size:13px !important;
+    }
+
+    table th,
+    table td{
+        padding:6px !important;
+        border:1px solid #000 !important;
+    }
+
+    h2,h4{
+        margin:4px 0 !important;
+    }
+
+    .detail-row{
+        margin-bottom:4px !important;
+        font-size:13px !important;
+    }
+
+    img{
+        max-width:70px !important;
+    }
+
+}
+/* SAME SIZE FOR ALL BUTTONS */
+
+
+/* SAME SIZE FOR ALL BUTTONS */
+
+.action-btn{
+
+    width: 100px !important;
+    height: 42px !important;
+
+    font-size: 18px !important;
+    font-weight: bold;
+
+    padding: 0 !important;
+
+    border-radius: 6px !important;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

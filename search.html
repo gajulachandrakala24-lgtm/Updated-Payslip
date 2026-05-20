@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Search Payslip</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#eef4ff;
+    font-family:Arial,sans-serif;
+}
+
+/* SEARCH */
+
+.main-box{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    margin-top:30px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.search-title{
+    color:#0d47a1;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.table th{
+    background:#0d47a1;
+    color:white;
+    text-align:center;
+}
+
+.table td{
+    text-align:center;
+}
+
+.btn-primary{
+    background:#0d47a1;
+    border:none;
+}
+
+/* PAYSLIP */
+
+.details-box{
+    display:none;
+    background:white;
+    border:2px solid #4a7bd1;
+    margin-top:30px;
+    padding:15px;
+}
+
+/* HEADER */
+
+.header-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+}
+
+.logo-section img{
+    width:110px;
+}
+
+.company-section{
+    flex:1;
+    text-align:center;
+}
+
+.main-company{
+    color:#0d47a1;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.company-address{
+    font-size:14px;
+}
+
+.payslip-heading{
+    background:#0d47a1;
+    color:white;
+    display:inline-block;
+    padding:6px 25px;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+.month-text{
+    margin-top:8px;
+    font-weight:bold;
+}
+
+/* SECTION TITLE */
+
+.section-title{
+    background:#dce9ff;
+    color:#0047ab;
+    font-weight:bold;
+    padding:8px;
+    border:1px solid #7ea5e8;
+    margin-top:15px;
+}
+
+/* EMPLOYEE TABLE */
+
+.employee-box{
+    border:1px solid #7ea5e8;
+}
+
+.employee-table td{
+    border:none !important;
+    padding:8px 12px;
+    text-align:left;
+}
+
+.employee-table td:first-child{
+    font-weight:bold;
+    width:40%;
+}
+
+/* SALARY TABLE */
+
+.salary-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+.salary-table th{
+    background:#dce9ff;
+    color:#0047ab;
+    border:1px solid #7ea5e8;
+    padding:10px;
+}
+
+.salary-table td{
+    border:1px solid #7ea5e8;
+    padding:10px;
+}
+
+.amount{
+    text-align:right;
+}
+
+.blue-total{
+    background:#dce9ff;
+    color:#0047ab;
+    font-weight:bold;
+}
+
+.tax-row{
+    background:#e8f2ff;
+    color:#0047ab;
+    font-weight:bold;
+}
+
+.netpay-row{
+    background:#0d47a1;
+    color:white;
+    font-weight:bold;
+    font-size:20px;
+}
+
+/* BANK */
+
+.bank-box{
+    border:1px solid #7ea5e8;
+    padding:15px;
+}
+
+/* SIGNATURE */
+
+.signature-box{
+    margin-top:25px;
+}
+
+.signature-box td{
+    height:80px;
+    text-align:center;
+    vertical-align:bottom;
+    border:none;
+    font-weight:bold;
+}
+
+/* PRINT */
+
+@media print{
+
+    @page{
+        size:A4;
+        margin:8mm;
+    }
+
+    body{
+        background:white;
+        zoom:65%;
+    }
+
+    .main-box,
+    .no-print{
+        display:none !important;
+    }
+
+    #detailsBox{
+        display:block !important;
+        border:none;
+        margin:0;
+        padding:0;
+    }
+
+    .salary-table th,
+    .blue-total,
+    .tax-row,
+    .netpay-row,
+    .section-title,
+    .payslip-heading{
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
+
+    table{
+        page-break-inside:avoid;
+    }
+
+    .signature-box{
+        margin-top:10px;
+    }
+}
+.row{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+}
+
+.col-md-6{
+    width:50% !important;
+    float:left !important;
+}
+
+.employee-table{
+    width:100% !important;
+}
+
+.employee-table td{
+    padding:6px 10px !important;
+    font-size:12px !important;
+    white-space:nowrap;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SEARCH -->
+
+<div class="main-box">
+
+    <h2 class="search-title">
+        Search Employee Payslip
+    </h2>
+
+    <div class="row no-print">
+
+        <div class="col-md-9">
+
+            <input
+            type="text"
+            id="search"
+            class="form-control"
+            placeholder="Enter Name or Person Number">
+
+        </div>
+
+        <div class="col-md-3">
+
+            <button
+            class="btn btn-primary w-100"
+            onclick="searchPayslip()">
+
+                Search
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive mt-4">
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+                    <th>Person No</th>
+                    <th>Department</th>
+                    <th>Net Pay</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="result"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- PAYSLIP -->
+
+<div id="detailsBox" class="details-box">
+
+    <!-- HEADER -->
+
+    <div class="header-top">
+
+        <div class="logo-section">
+            <img src="logo.png">
+        </div>
+
+        <div class="company-section">
+
+            <h2 class="main-company">
+                NR SOFTECH (I) Pvt Ltd.
+            </h2>
+
+            <p class="company-address">
+                Hyderabad - 500077
+            </p>
+
+            <div class="payslip-heading">
+                EMPLOYEE PAYSLIP
+            </div>
+
+            <div class="month-text" id="d_month"></div>
+
+        </div>
+
+    </div>
+
+    <!-- EMPLOYEE DETAILS -->
+
+    <div class="section-title">
+        EMPLOYEE DETAILS
+    </div>
+
+    <div class="employee-box">
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <table class="table employee-table">
+
+                    <tr>
+                        <td>Name</td>
+                        <td id="d_name"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Designation</td>
+                        <td id="d_designation"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Department</td>
+                        <td id="d_department"></td>
+                    </tr>
+
+                    <tr>
+                        <td>DOJ</td>
+                        <td id="d_doj"></td>
+                    </tr>
+
+                    <tr>
+                        <td>PF No</td>
+                        <td id="d_pf"></td>
+                    </tr>
+
+                    <tr>
+                        <td>PAN</td>
+                        <td id="d_pan"></td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <table class="table employee-table">
+
+                    <tr>
+                        <td>Person No</td>
+                        <td id="d_pers"></td>
+                    </tr>
+
+                    <tr>
+                        <td>UAN</td>
+                        <td id="d_uan"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Pay Period</td>
+                        <td id="d_pay"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Paid Days</td>
+                        <td id="d_days"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Leave Days</td>
+                        <td id="d_leave_days"></td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SALARY TABLE -->
+
+    <table class="salary-table">
+
+        <tr>
+
+    <th>EARNINGS</th>
+    <th>CURRENT PERIOD AMOUNT</th>
+
+    <th>DEDUCTIONS</th>
+    <th>YEAR-TO-DATE AMOUNT</th>
+
+</tr>
+
+        <tr>
+
+            <td>Basic Pay</td>
+            <td class="amount" id="d_basic"></td>
+
+            <td>PF Contribution</td>
+            <td class="amount" id="d_pfcontri"></td>
+
+        </tr>
+
+        <tr>
+
+            <td>HRA</td>
+            <td class="amount" id="d_hra"></td>
+
+            <td>Professional Tax</td>
+            <td class="amount" id="d_prof"></td>
+
+        </tr>
+
+        <tr>
+
+            <td>Meal Coupon</td>
+            <td class="amount" id="d_meal"></td>
+
+            <td>Medical Insurance</td>
+            <td class="amount" id="d_medical"></td>
+
+        </tr>
+
+        <tr>
+
+            <td>Transport Allowance</td>
+            <td class="amount" id="d_transport"></td>
+
+            <td>Sodexo Deduction</td>
+            <td class="amount" id="d_sodexo"></td>
+
+        </tr>
+
+    
+
+        <tr class="blue-total">
+
+            <td>TOTAL EARNINGS</td>
+            <td class="amount" id="d_earnings"></td>
+
+            <td>TOTAL DEDUCTIONS</td>
+            <td class="amount" id="d_deduction"></td>
+
+        </tr>
+
+        <tr class="tax-row">
+
+            <td colspan="3" style="text-align:right;">
+                INCOME TAX
+            </td>
+
+            <td class="amount" id="d_tax"></td>
+
+        </tr>
+
+        <tr class="netpay-row">
+
+            <td colspan="3" style="text-align:right;">
+                NET PAY
+            </td>
+
+            <td class="amount" id="d_net"></td>
+
+        </tr>
+
+    </table>
+
+    <!-- BANK -->
+
+    <div class="section-title">
+        DIRECT DEPOSIT INFORMATION
+    </div>
+
+    <div class="bank-box">
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <b>Bank Name :</b>
+                <span id="d_bank"></span>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <b>Bank Account :</b>
+                <span id="d_account"></span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SIGNATURE -->
+
+    <table class="table signature-box">
+
+        <tr>
+
+            <td>
+                Employee Signature
+            </td>
+
+            <td>
+                Authorized Signature
+            </td>
+
+        </tr>
+
+    </table>
+
+    <!-- BUTTON -->
+
+    <div class="text-center mt-4 no-print">
+
+        <button
+        class="btn btn-primary"
+        onclick="downloadPDF()">
+
+            Download PDF
+
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+// SEARCH
+
+async function searchPayslip(){
+
+    let search =
+    document.getElementById("search").value;
+
+    let response =
+    await fetch(
+    `http://localhost:3000/searchPayslip?search=${search}`
+    );
+
+    let data =
+    await response.json();
+
+    let rows = "";
+
+    data.forEach(emp => {
+
+        rows += `
+
+        <tr>
+
+            <td>${emp.name}</td>
+            <td>${emp.pers_no}</td>
+            <td>${emp.department}</td>
+            <td>${emp.net_pay}</td>
+
+            <td>
+
+                <button
+                class="btn btn-primary btn-sm"
+                onclick='viewPayslip(${JSON.stringify(emp)})'>
+
+                    View Payslip
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+    document.getElementById("result").innerHTML =
+    rows;
+
+}
+
+// DATE
+
+function formatDate(dateString){
+
+    if(!dateString) return "";
+
+    let date = new Date(dateString);
+
+    let day =
+    String(date.getDate()).padStart(2,'0');
+
+    let month =
+    String(date.getMonth()+1).padStart(2,'0');
+
+    let year =
+    date.getFullYear();
+
+    return `${day}/${month}/${year}`;
+}
+
+// VIEW PAYSLIP
+
+function viewPayslip(emp){
+
+    document.getElementById("detailsBox").style.display =
+    "block";
+
+    document.getElementById("d_name").innerText =
+    emp.name;
+
+    document.getElementById("d_designation").innerText =
+    emp.designation;
+
+    document.getElementById("d_department").innerText =
+    emp.department;
+
+    document.getElementById("d_doj").innerText =
+    formatDate(emp.doj);
+
+    document.getElementById("d_pf").innerText =
+    emp.pf_no;
+
+    document.getElementById("d_pan").innerText =
+    emp.pan;
+
+    document.getElementById("d_pers").innerText =
+    emp.pers_no;
+
+    document.getElementById("d_uan").innerText =
+    emp.uan;
+
+    document.getElementById("d_pay").innerText =
+    formatDate(emp.pay_from)
+    + " to " +
+    formatDate(emp.pay_to);
+
+    document.getElementById("d_days").innerText =
+    emp.paid_days;
+
+    document.getElementById("d_leave_days").innerText =
+    emp.leave_days;
+
+    // EARNINGS
+
+    document.getElementById("d_basic").innerText =
+    parseFloat(emp.basic_pay || 0).toFixed(2);
+
+    document.getElementById("d_hra").innerText =
+    parseFloat(emp.hra || 0).toFixed(2);
+
+    document.getElementById("d_meal").innerText =
+    parseFloat(emp.meal_coupon || 0).toFixed(2);
+
+    document.getElementById("d_transport").innerText =
+    parseFloat(emp.transport_allowance || 0).toFixed(2);
+
+    document.getElementById("d_earnings").innerText =
+    parseFloat(emp.total_earnings || 0).toFixed(2);
+
+    // DEDUCTIONS
+
+    document.getElementById("d_pfcontri").innerText =
+    parseFloat(emp.pf_contribution || 0).toFixed(2);
+
+    document.getElementById("d_prof").innerText =
+    parseFloat(emp.prof_tax || 0).toFixed(2);
+
+    document.getElementById("d_medical").innerText =
+    parseFloat(emp.medical_insurance || 0).toFixed(2);
+
+    document.getElementById("d_sodexo").innerText =
+    parseFloat(emp.sodexo_deduction || 0).toFixed(2);
+
+    document.getElementById("d_tax").innerText =
+    parseFloat(emp.income_tax || 0).toFixed(2);
+
+    let finalDeduction =
+    parseFloat(emp.total_deductions || 0)
+    -
+    parseFloat(emp.income_tax || 0);
+
+    document.getElementById("d_deduction").innerText =
+    finalDeduction.toFixed(2);
+
+    // NET PAY
+
+    document.getElementById("d_net").innerText =
+    "₹ " +
+    parseFloat(emp.net_pay || 0).toFixed(2);
+
+    // BANK
+
+    document.getElementById("d_bank").innerText =
+    emp.bank_name;
+
+    document.getElementById("d_account").innerText =
+    emp.bank_account;
+
+    // MONTH
+
+    let payDate = new Date(emp.pay_from);
+
+    let monthNames = [
+        "January","February","March",
+        "April","May","June",
+        "July","August","September",
+        "October","November","December"
+    ];
+
+    document.getElementById("d_month").innerText =
+    "For the Month of "
+    +
+    monthNames[payDate.getMonth()]
+    +
+    " / "
+    +
+    payDate.getFullYear();
+
+}
+
+// PDF
+
+function downloadPDF(){
+
+    window.print();
+
+}
+
+</script>
+
+</body>
+</html>
+// AUTO OPEN DOWNLOAD PAYSLIP
+
+window.onload = function(){
+
+    let emp =
+    JSON.parse(localStorage.getItem("downloadEmployee"));
+
+    if(emp){
+
+        viewPayslip(emp);
+
+        setTimeout(() => {
+
+            window.print();
+
+        },500);
+
+        localStorage.removeItem(
+            "downloadEmployee"
+        );
+    }
+}

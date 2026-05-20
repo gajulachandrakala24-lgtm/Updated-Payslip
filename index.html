@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Payslip</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container my-4">
+
+    <div class="payslip-box">
+
+        <!-- HEADER -->
+
+        <div class="header-top">
+
+            <div class="logo-section">
+
+                <img src="logo.png" class="company-logo">
+
+            </div>
+
+            <div class="company-section">
+
+                <h1 class="main-company">
+                    NR SOFTECH (I) Pvt Ltd.
+                </h1>
+
+                <p class="company-address">
+                    Jammigadda, Hyderabad - 500077, Telangana, India
+                </p>
+
+                <div class="payslip-heading">
+                    EMPLOYEE PAYSLIP
+                </div>
+
+                <div class="month-text" id="header_month">
+    For the Month of May / 2025
+</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EMPLOYEE DETAILS -->
+
+        <div class="details-title">
+            EMPLOYEE DETAILS
+        </div>
+
+        <div class="employee-box">
+
+            <div class="row">
+
+                <!-- LEFT SIDE -->
+
+                <div class="col-md-6">
+
+                    <table class="table employee-table">
+
+                        <tr>
+                            <td>Name</td>
+                            <td>
+                                <input type="text" id="name" class="table-input">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Designation</td>
+                            <td>
+                                <input type="text" id="designation" class="table-input">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Department</td>
+                            <td>
+                                <input type="text" id="department" class="table-input">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Date of Joining</td>
+                            <td>
+                                <input type="date" id="doj" class="table-input">
+                            </td>
+                        </tr>
+
+                        <tr>
+    <td>PAN</td>
+    <td>
+        <input type="text" id="pan" class="table-input">
+
+        <small
+        id="pan_error"
+        style="color:red; display:none;">
+
+            Invalid PAN Number
+
+        </small>
+    </td>
+</tr>
+
+                        <tr>
+                            <td>UAN</td>
+                            <td>
+                                <input type="text" id="uan" class="table-input">
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+
+                <!-- RIGHT SIDE -->
+
+                <div class="col-md-6">
+
+                    <table class="table employee-table">
+
+                        <tr>
+                            <td>Pers. No</td>
+                            <td>
+                                <input type="text" id="pers_no" class="table-input">
+                            </td>
+                        </tr>
+
+    <tr>
+    <td>PF No</td>
+    <td>
+        <input
+        type="text"
+        id="pf_no"
+        class="table-input">
+    </td>
+</tr>
+
+<tr>
+    <td>Pay Period</td>
+
+    <td>
+
+        <div
+        style="
+        display:flex;
+        align-items:center;
+        gap:8px;
+        ">
+
+            <input
+            type="date"
+            id="pay_from"
+            class="table-input">
+
+            <span>to</span>
+
+            <input
+            type="date"
+            id="pay_to"
+            class="table-input">
+
+        </div>
+
+    </td>
+</tr>
+
+<tr>
+    <td>Leave Days</td>
+    <td>
+        <input
+type="text"
+id="leave_days"
+class="table-input"
+placeholder="0.00">
+    </td>
+</tr>
+
+<tr>
+    <td>Paid Days</td>
+    <td>
+        <input type="number" id="paid_days" class="table-input" readonly>
+    </td>
+</tr>
+           <tr>
+    <td>Actual Basic Pay</td>
+
+    <td>
+        <input
+        type="number"
+        id="actual_basic_pay"
+        class="table-input"
+        step="0.01"
+        placeholder="0.00">
+    </td>
+</tr>               
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EARNINGS -->
+
+        <div class="section-title">
+            Earnings
+        </div>
+
+        <table class="table table-bordered mt-3 equal-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Particulars</th>
+                    <th>Current Period Amount</th>
+<th>Year-to-Date Amount</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>Basic Pay</td>
+
+                    <td>
+
+                        <input
+type="text"
+id="basic_pay"
+class="amount-input"
+placeholder="0.00">
+
+                    </td>
+
+                    <td id="basic_year"></td>
+
+                </tr>
+
+                <tr>
+
+                    <td>HRA</td>
+
+                    <td id="hra"></td>
+
+                    <td id="hra_year"></td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Meal Coupon</td>
+
+                    <td>
+
+                      <input
+type="text"
+id="meal_coupon"
+class="amount-input"
+placeholder="0.00">
+
+                    </td>
+
+                    <td id="meal_year"></td>
+
+                </tr>
+<tr>
+
+    <td>Transport Allowance</td>
+
+    <td>
+
+       <input
+type="text"
+id="transport_allowance"
+class="amount-input"
+placeholder="0.00">
+
+    </td>
+
+    <td id="transport_year"></td>
+
+</tr>
+                <tr class="table-primary">
+
+                    <td><b>Total Earnings</b></td>
+
+                    <td id="total_earnings"></td>
+
+                    <td id="total_earnings_year"></td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <!-- TAXES -->
+
+        <div class="section-title">
+            Taxes
+        </div>
+
+       <table class="table table-bordered mt-3 equal-table">
+
+            <tr>
+
+                <th>Tax Type</th>
+               <th>Current Period Amount</th>
+<th>Year-to-Date Amount</th>
+
+            </tr>
+
+            <tr>
+
+                <td>Income Tax</td>
+
+                <td id="income_tax"></td>
+
+                <td id="income_tax_year"></td>
+
+            </tr>
+
+        </table>
+
+
+        <!-- DEDUCTIONS -->
+
+        <div class="section-title">
+            Deductions
+        </div>
+
+        <table class="table table-bordered mt-3 equal-table">
+
+            <tr>
+
+                <th>Particulars</th>
+                <th>Current Period Amount</th>
+<th>Year-to-Date Amount</th>
+
+            </tr>
+
+            <tr>
+
+                <td>PF Contribution</td>
+
+                <td id="pf_contribution"></td>
+
+                <td id="pf_year"></td>
+
+            </tr>
+
+            <tr>
+
+                <td>Professional Tax</td>
+
+                <td>
+
+                    <input
+type="text"
+id="prof_tax"
+class="amount-input"
+placeholder="0.00">
+
+                </td>
+
+                <td id="prof_tax_year"></td>
+
+            </tr>
+
+            <tr>
+
+                <td>Medical Insurance</td>
+
+                <td>
+
+                    <input
+type="text"
+id="medical_insurance"
+class="amount-input"
+placeholder="0.00">
+
+                </td>
+
+                <td id="medical_year"></td>
+
+            </tr>
+
+            <tr>
+
+                <td>Sodexo Deduction</td>
+
+                <td>
+
+                    <input
+type="text"
+id="sodexo_deduction"
+class="amount-input"
+placeholder="0.00"
+readonly>
+
+                </td>
+
+                <td id="sodexo_year"></td>
+
+            </tr>
+           
+  
+
+            <tr class="table-primary">
+
+                <td><b>Total Deductions</b></td>
+
+                <td id="total_deductions"></td>
+
+                <td id="total_deductions_year"></td>
+
+            </tr>
+
+        </table>
+<!-- DIRECT DEPOSIT INFORMATION -->
+
+<div class="section-title">
+    DIRECT DEPOSIT INFORMATION
+</div>
+
+<div class="deposit-box mt-3">
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <label class="deposit-label">
+                Bank Name
+            </label>
+
+            <select id="bank_name"
+class="form-select deposit-input">
+
+    <option value="" selected disabled>
+        Select Bank
+    </option>
+
+    <option value="SBI">SBI</option>
+
+    <option value="HDFC">HDFC</option>
+
+    <option value="ICICI">ICICI</option>
+
+    <option value="AXIS">AXIS</option>
+
+    <option value="KOTAK">KOTAK</option>
+
+</select>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <label class="deposit-label">
+                Bank Account Number
+            </label>
+
+            <input
+            type="text"
+            id="bank_account"
+            class="form-control deposit-input">
+
+        </div>
+
+    </div>
+
+</div>
+<!-- NET PAY -->
+
+<div class="netpay-box mt-4">
+
+    <h4>NET PAY</h4>
+
+    <div class="formula-title">
+        Total Earnings - (Income Tax + Total Deductions)
+    </div>
+
+    <div class="formula-values" id="formula_text">
+        0.00 - (0.00 + 0.00) = 0.00
+    </div>
+
+    <input
+    type="text"
+    id="net_pay"
+    class="form-control text-center"
+    readonly>
+
+</div>
+
+        <!-- BUTTON -->
+
+<div class="text-center mt-4">
+
+    <!-- SAVE BUTTON -->
+    <button
+    class="btn btn-success action-btn me-2"
+    onclick="savePayslip()">
+
+        Save
+
+    </button>
+
+    <!-- PRINT BUTTON -->
+    <button
+    class="btn btn-primary action-btn me-2"
+    onclick="window.print()">
+
+        Print
+
+    </button>
+
+    <!-- CLEAR BUTTON -->
+    <button
+    class="btn btn-danger action-btn"
+    onclick="clearForm()">
+
+        Clear
+
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
